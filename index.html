@@ -2,43 +2,38 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Viewport tag makes the website responsive on mobile phones -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chronos Vault - Luxury Watch Collector</title>
 
-    <!-- ================= BASIC CSS STYLING ================= -->
     <style>
-        /* 1. Basic Reset & Page Styling */
-        * {
+- {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Georgia', serif; /* Classic luxury font */
+            font-family: 'Georgia', serif;
         }
 
         body {
-            background-color: #12161f; /* Deep luxury navy-dark background */
-            color: #f4f4f6;            /* Soft white text for readability */
+            background-color: #12161f;
+            color: #f4f4f6;
             padding: 20px;
             line-height: 1.5;
         }
 
-        /* Centered container so the page doesn't stretch too wide */
         .container {
             max-width: 1100px;
             margin: 0 auto;
         }
 
-        /* 2. Header Styling */
         header {
             text-align: center;
             padding: 25px 15px;
-            border-bottom: 2px solid #d4af37; /* Gold border */
+            border-bottom: 2px solid #d4af37;
             margin-bottom: 25px;
         }
 
         header h1 {
-            color: #d4af37; /* Classic Gold */
+            color: #d4af37;
             font-size: 32px;
             letter-spacing: 2px;
         }
@@ -50,7 +45,6 @@
             margin-top: 5px;
         }
 
-        /* 3. Summary Statistics Bar (Uses Flexbox) */
         .stats-bar {
             display: flex;
             justify-content: space-between;
@@ -63,7 +57,7 @@
             border: 1px solid #d4af37;
             border-radius: 8px;
             padding: 15px;
-            flex: 1; /* Makes all 3 boxes equal width */
+            flex: 1;
             text-align: center;
         }
 
@@ -81,7 +75,6 @@
             margin-top: 5px;
         }
 
-        /* 4. Section Boxes (Form & Filter Bar) */
         .panel {
             background-color: #1c2230;
             padding: 20px;
@@ -98,7 +91,6 @@
             padding-bottom: 8px;
         }
 
-        /* Form Row using Flexbox */
         .form-row {
             display: flex;
             flex-wrap: wrap;
@@ -117,7 +109,6 @@
             font-size: 14px;
         }
 
-        /* Buttons */
         button {
             padding: 10px 16px;
             border: none;
@@ -137,14 +128,12 @@
             background-color: #e5c352;
         }
 
-        /* 5. Watch Showcase Grid (Uses CSS Grid) */
         .watch-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr); /* 3 columns on desktop */
+            grid-template-columns: repeat(3, 1fr);
             gap: 20px;
         }
 
-        /* Individual Watch Card */
         .watch-card {
             background-color: #1c2230;
             border: 1px solid #2e384d;
@@ -156,7 +145,6 @@
             justify-content: space-between;
         }
 
-        /* Highlight card border if it is marked as a favorite */
         .watch-card.favorite-border {
             border: 2px solid #d4af37;
         }
@@ -208,7 +196,6 @@
             margin: 10px 0;
         }
 
-        /* Card Action Buttons */
         .card-actions {
             display: flex;
             gap: 10px;
@@ -231,7 +218,6 @@
             color: #ffffff;
         }
 
-        /* Message box for form validation (No alert() used) */
         #messageBox {
             color: #ff8a8a;
             font-family: Arial, sans-serif;
@@ -239,19 +225,18 @@
             margin-top: 10px;
         }
 
-        /* 6. Media Query for Mobile & Tablet Responsiveness */
         @media (max-width: 850px) {
             .watch-grid {
-                grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet */
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 550px) {
             .stats-bar {
-                flex-direction: column; /* Stack stat boxes on mobile */
+                flex-direction: column;
             }
             .watch-grid {
-                grid-template-columns: 1fr; /* 1 column on mobile phone */
+                grid-template-columns: 1fr;
             }
             .form-row {
                 flex-direction: column;
@@ -262,15 +247,12 @@
 <body>
 
     <div class="container">
-        <!-- HEADER SECTION -->
         <header>
             <h1>CHRONOS VAULT</h1>
             <p>Luxury Watch Collector &amp; Horology Timepiece Showcase</p>
         </header>
 
-        <!-- MAIN CONTENT -->
         <main>
-            <!-- 1. SUMMARY STATISTICS BAR -->
             <section class="stats-bar">
                 <div class="stat-box">
                     <h3>Total Timepieces</h3>
@@ -286,7 +268,6 @@
                 </div>
             </section>
 
-            <!-- 2. ADD NEW TIMEPIECE FORM -->
             <section class="panel">
                 <h2 class="panel-title">Add New Timepiece to Collection</h2>
                 <form id="watchForm" onsubmit="addNewWatch(event)">
@@ -310,14 +291,11 @@
                 </form>
             </section>
 
-            <!-- 3. SEARCH & FILTER BAR -->
             <section class="panel">
                 <h2 class="panel-title">Search &amp; Filter Showcase</h2>
                 <div class="form-row">
-                    <!-- onkeyup calls displayWatches() whenever the user types -->
                     <input type="text" id="searchInput" placeholder="Search by Brand or Model..." onkeyup="displayWatches()">
                     
-                    <!-- onchange calls displayWatches() when dropdown changes -->
                     <select id="filterMovement" onchange="displayWatches()">
                         <option value="All">All Movements</option>
                         <option value="Automatic">Automatic Only</option>
@@ -327,19 +305,14 @@
                 </div>
             </section>
 
-            <!-- 4. WATCH SHOWCASE GRID -->
             <section id="watchGrid" class="watch-grid">
-                <!-- Watch cards will be inserted here by JavaScript -->
             </section>
         </main>
     </div>
 
-    <!-- ================= BASIC JAVASCRIPT LOGIC ================= -->
     <script>
-        // Default fallback image if user leaves the Image URL field empty
         var defaultWatchImage = "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80";
 
-        // 1. Pre-loaded array of 4 classic luxury watches (Array of Objects)
         var watches = [
             {
                 id: 1,
@@ -383,35 +356,27 @@
             }
         ];
 
-        // 2. Function to display watches on the screen
         function displayWatches() {
             var grid = document.getElementById("watchGrid");
             var searchText = document.getElementById("searchInput").value.toLowerCase();
             var selectedMovement = document.getElementById("filterMovement").value;
 
-            // Clear current grid HTML before rebuilding it
             grid.innerHTML = "";
 
-            // Loop through all watches in our array
             for (var i = 0; i < watches.length; i++) {
                 var w = watches[i];
 
-                // Check if watch matches the search box (Brand or Model)
                 var matchesSearch = w.brand.toLowerCase().includes(searchText) ||
                                     w.model.toLowerCase().includes(searchText);
 
-                // Check if watch matches the Movement dropdown filter
                 var matchesMovement = (selectedMovement === "All") || (w.movement === selectedMovement);
 
-                // Only show the card if it matches BOTH search and filter
                 if (matchesSearch && matchesMovement) {
                     
-                    // Set favorite classes and button label
                     var cardClass = w.favorite ? "watch-card favorite-border" : "watch-card";
                     var favBtnClass = w.favorite ? "btn-fav active" : "btn-fav";
                     var favBtnText = w.favorite ? "★ Favorited" : "☆ Favorite";
 
-                    // Build simple HTML card string
                     var cardHTML = 
                         '<div class="' + cardClass + '">' +
                             '<div>' +
@@ -428,22 +393,18 @@
                             '</div>' +
                         '</div>';
 
-                    // Add card to the grid
                     grid.innerHTML += cardHTML;
                 }
             }
 
-            // Also update the top summary numbers whenever the list updates
             updateStats();
         }
 
-        // 3. Function to calculate and update the top Summary Statistics Bar
         function updateStats() {
             var totalWatches = watches.length;
             var totalCollectionValue = 0;
             var mechanicalCount = 0;
 
-            // Loop through watches to add up prices and count mechanical pieces
             for (var i = 0; i < watches.length; i++) {
                 totalCollectionValue += watches[i].price;
 
@@ -452,18 +413,14 @@
                 }
             }
 
-            // Put the calculated numbers into the HTML elements
             document.getElementById("totalCount").innerHTML = totalWatches;
             document.getElementById("totalValue").innerHTML = "$" + totalCollectionValue.toLocaleString();
             document.getElementById("mechanicalCount").innerHTML = mechanicalCount;
         }
 
-        // 4. Function to add a new watch from the form
         function addNewWatch(event) {
-            // Stop the page from refreshing when form is submitted
             event.preventDefault();
 
-            // Read values from the input boxes
             var brand = document.getElementById("brandInput").value;
             var model = document.getElementById("modelInput").value;
             var movement = document.getElementById("movementInput").value;
@@ -471,14 +428,12 @@
             var price = Number(document.getElementById("priceInput").value);
             var image = document.getElementById("imageInput").value;
 
-            // If user didn't enter an image URL, use the default watch image
             if (image === "") {
                 image = defaultWatchImage;
             }
 
-            // Create a new watch object
             var newWatch = {
-                id: Date.now(), // Unique ID using current timestamp
+                id: Date.now(),
                 brand: brand,
                 model: model,
                 movement: movement,
@@ -488,32 +443,25 @@
                 favorite: false
             };
 
-            // Add the new watch to our array
             watches.push(newWatch);
 
-            // Clear the form inputs
             document.getElementById("watchForm").reset();
 
-            // Refresh the showcase grid
             displayWatches();
         }
 
-        // 5. Function to toggle Favorite status on or off
         function toggleFavorite(watchId) {
             for (var i = 0; i < watches.length; i++) {
                 if (watches[i].id === watchId) {
-                    // Flip true to false, or false to true
                     watches[i].favorite = !watches[i].favorite;
                 }
             }
             displayWatches();
         }
 
-        // 6. Function to remove a watch from the collection
         function removeWatch(watchId) {
             var updatedList = [];
 
-            // Keep all watches EXCEPT the one with the matching watchId
             for (var i = 0; i < watches.length; i++) {
                 if (watches[i].id !== watchId) {
                     updatedList.push(watches[i]);
@@ -524,7 +472,6 @@
             displayWatches();
         }
 
-        // Run displayWatches() automatically when the page loads for the first time
         displayWatches();
     </script>
 </body>
